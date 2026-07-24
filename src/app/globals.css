@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   DESIGN TOKENS — Indian Education Accountability Platform
+   Investigative journalism aesthetic: warm off-white, near-black typography
+   ============================================================================ */
+
+@theme {
+  /* Primary palette */
+  --color-ivory: #FAF8F5;
+  --color-ivory-dark: #F0ECE6;
+  --color-parchment: #E8E2D8;
+  --color-ink: #1A1A1A;
+  --color-ink-light: #2D2D2D;
+  --color-ink-muted: #6B6560;
+  --color-ink-faint: #9B9590;
+
+  /* Accent — used sparingly */
+  --color-alert: #C4302B;
+  --color-alert-light: #E8453F;
+  --color-alert-bg: #FEF2F2;
+
+  /* Verification status colors */
+  --color-verified: #16693A;
+  --color-verified-bg: #ECFDF5;
+  --color-disputed: #B45309;
+  --color-disputed-bg: #FFFBEB;
+  --color-investigation: #1E5CA6;
+  --color-investigation-bg: #EFF6FF;
+  --color-allegation: #7C3AED;
+  --color-allegation-bg: #F5F3FF;
+  --color-unverified: #6B7280;
+  --color-unverified-bg: #F3F4F6;
+
+  /* Data visualization */
+  --color-data-1: #2563EB;
+  --color-data-2: #DC2626;
+  --color-data-3: #059669;
+  --color-data-4: #D97706;
+  --color-data-5: #7C3AED;
+
+  /* Typography scale */
+  --font-family-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-family-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-family-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+   EDITORIAL TYPOGRAPHY
+   ============================================================================ */
+
+.font-display {
+  font-family: var(--font-family-display);
+}
+
+.font-mono-data {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================================
+   EVIDENCE / DOCUMENT AESTHETIC
+   ============================================================================ */
+
+.evidence-card {
+  border: 1px solid var(--color-parchment);
+  background: white;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.evidence-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background-color: var(--color-ink-muted);
+}
+
+.evidence-card[data-status="verified"]::before {
+  background-color: var(--color-verified);
+}
+
+.evidence-card[data-status="disputed"]::before {
+  background-color: var(--color-disputed);
+}
+
+.evidence-card[data-status="allegation"]::before {
+  background-color: var(--color-allegation);
+}
+
+.evidence-card[data-status="under_investigation"]::before {
+  background-color: var(--color-investigation);
+}
+
+.evidence-card[data-status="alert"]::before {
+  background-color: var(--color-alert);
+}
+
+/* ============================================================================
+   STAT DISPLAY — Large numbers as visual storytelling
+   ============================================================================ */
+
+.stat-value {
+  font-family: var(--font-family-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ============================================================================
+   RESPONSIBILITY CHAIN
+   ============================================================================ */
+
+.chain-connector {
+  position: relative;
+}
+
+.chain-connector::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) translateY(100%);
+  width: 2px;
+  height: 2rem;
+  background-color: var(--color-parchment);
+}
+
+.chain-connector:last-child::after {
+  display: none;
+}
+
+/* ============================================================================
+   TIMELINE
+   ============================================================================ */
+
+.timeline-line {
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-parchment), var(--color-ink-muted), var(--color-parchment));
+}
+
+.timeline-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-ink-muted);
+  background: var(--color-ivory);
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-dot.active {
+  background: var(--color-alert);
+  border-color: var(--color-alert);
+}
+
+/* ============================================================================
+   ACCOUNTABILITY GAP VISUALIZATION
+   ============================================================================ */
+
+.accountability-funnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accountability-funnel .funnel-step {
+  text-align: center;
+  position: relative;
+}
+
+.accountability-funnel .funnel-arrow {
+  color: var(--color-ink-faint);
+  font-size: 1.25rem;
+}
+
+/* ============================================================================
+   NAVIGATION
+   ============================================================================ */
+
+.nav-link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--color-ink);
+}
+
+.nav-link.active {
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-alert);
+}
+
+/* ============================================================================
+   FILTER CHIPS
+   ============================================================================ */
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-parchment);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-chip:hover {
+  border-color: var(--color-ink-muted);
+  color: var(--color-ink);
+}
+
+.filter-chip.active {
+  background: var(--color-ink);
+  color: white;
+  border-color: var(--color-ink);
+}
+
+/* ============================================================================
+   MAP STYLES
+   ============================================================================ */
+
+.india-map-state {
+  fill: var(--color-ivory-dark);
+  stroke: var(--color-parchment);
+  stroke-width: 0.5px;
+  transition: fill 0.2s;
+  cursor: pointer;
+}
+
+.india-map-state:hover {
+  fill: var(--color-parchment);
+}
+
+.india-map-state[data-incidents="1"],
+.india-map-state[data-incidents="2"] {
+  fill: #FEE2E2;
+}
+
+.india-map-state[data-incidents="3"],
+.india-map-state[data-incidents="4"] {
+  fill: #FECACA;
+}
+
+.india-map-state[data-incidents="5"] {
+  fill: #FCA5A5;
+}
+
+/* ============================================================================
+   SCROLLBAR
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-parchment);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+/* ============================================================================
+   SELECTION
+   ============================================================================ */
+
+::selection {
+  background-color: var(--color-alert);
+  color: white;
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   ANIMATIONS — Subtle, information-focused only
+   ============================================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-stagger > * {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.3s; }
